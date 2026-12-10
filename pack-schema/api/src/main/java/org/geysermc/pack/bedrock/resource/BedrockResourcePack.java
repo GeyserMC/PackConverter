@@ -43,6 +43,7 @@ import org.geysermc.pack.bedrock.resource.textures.NineSlice;
 import org.geysermc.pack.bedrock.resource.textures.TerrainTexture;
 import org.geysermc.pack.bedrock.resource.textures.itemtexture.TextureData;
 import org.geysermc.pack.bedrock.resource.textures.terraintexture.texturedata.Textures;
+import org.geysermc.pack.bedrock.resource.textures.terraintexture.texturedata.textures.Variations;
 import org.geysermc.pack.util.gson.EmptyArrayAdapterFactory;
 import org.geysermc.pack.util.gson.EmptyMapAdapterFactory;
 import org.jetbrains.annotations.NotNull;
@@ -53,6 +54,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.geysermc.pack.util.FileUtil.exportJson;
@@ -460,6 +462,24 @@ public class BedrockResourcePack {
      * @param textureLocation the location of the texture
      */
     public void addBlockTexture(@NotNull String id, @NotNull String textureLocation) {
+        Textures textures = new Textures();
+        textures.path(textureLocation);
+        this.addBlockTexture(id, textures);
+    }
+
+    /**
+     * Add a block texture with multiple variations to the resource pack.
+     *
+     * @param id the id of the block texture
+     * @param variations the texture variations
+     */
+    public void addBlockTexture(@NotNull String id, @NotNull List<Variations> variations) {
+        Textures textures = new Textures();
+        textures.variations(variations);
+        this.addBlockTexture(id, textures);
+    }
+
+    private void addBlockTexture(@NotNull String id, @NotNull Textures textures) {
         if (this.terrainTexture == null) {
             this.terrainTexture = new TerrainTexture();
             this.terrainTexture.resourcePackName(this.manifest.header().name());
@@ -469,8 +489,6 @@ public class BedrockResourcePack {
         }
 
         org.geysermc.pack.bedrock.resource.textures.terraintexture.TextureData data = new org.geysermc.pack.bedrock.resource.textures.terraintexture.TextureData();
-        Textures textures = new Textures();
-        textures.path(textureLocation);
         data.textures(textures);
 
         this.terrainTexture.textureData().put(id, data);
