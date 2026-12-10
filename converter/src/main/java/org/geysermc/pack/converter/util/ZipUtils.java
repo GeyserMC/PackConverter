@@ -116,7 +116,7 @@ public class ZipUtils {
     }
 
     private String generateZipEntry(String file) {
-        return file.substring(sourceFolder.getAbsolutePath().length() + 1);
+        return file.substring(sourceFolder.getAbsolutePath().length() + 1).replace(File.separatorChar, '/');
     }
 
     public static void openFileSystem(Path input, boolean compressed, PathConsumer inputConsumer) throws IOException {
