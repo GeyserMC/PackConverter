@@ -33,7 +33,10 @@ import org.geysermc.pack.converter.pipeline.CombineContext;
 import org.geysermc.pack.converter.pipeline.ConversionContext;
 import team.unnamed.creative.lang.Language;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -45,18 +48,24 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
 
     @Override
     public BedrockLanguage convert(Language language, ConversionContext context) throws Exception {
-        Map<String, String> strings = language.translations();
+        Map<String, String> translations = language.translations();
+        Map<String, String> strings = new LinkedHashMap<>();
 
-        for (Map.Entry<String, String> entry : strings.entrySet()) {
-            String value = entry.getValue();
+        // Sort the keys so that keys which map to the same Bedrock key are resolved consistently.
+        List<String> javaKeys = new ArrayList<>(translations.keySet());
+        Collections.sort(javaKeys);
 
-            // Replace %d with %s
-            value = value.replace("%d", "%s");
+        for (String javaKey : javaKeys) {
+            String value = convertValue(translations.get(javaKey));
 
-            // Replace `%x$s` with `%x`
-            value = POSITIONAL_STRING_REPLACEMENT.matcher(value).replaceAll("%$1");
+            List<String> bedrockKeys = LanguageKeyMapper.map(javaKey);
+            if (bedrockKeys == null) {
+                bedrockKeys = fallbackKeys(javaKey);
+            }
 
-            entry.setValue(value);
+            for (String bedrockKey : bedrockKeys) {
+                strings.putIfAbsent(bedrockKey, value);
+            }
         }
 
         String languageKey = language.key().value();
@@ -67,6 +76,52 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
         }
 
         return new BedrockLanguage(languageKey, strings);
+    }
+
+    private static String convertValue(String value) {
+        // Replace %d with %s
+        value = value.replace("%d", "%s");
+
+        // Replace `%x$s` with `%x`
+        return POSITIONAL_STRING_REPLACEMENT.matcher(value).replaceAll("%$1");
+    }
+
+    /**
+     * Returns the Bedrock key to use for a Java key that is not covered by the generated
+     * mapping. Vanilla item, block and entity keys added after the mapping was generated
+     * are converted to their simplest Bedrock equivalent. Everything else is left alone.
+     */
+    private static List<String> fallbackKeys(String javaKey) {
+        String javaId;
+        String bedrockPrefix;
+
+        if (javaKey.startsWith("item.minecraft.")) {
+            javaId = javaKey.substring("item.minecraft.".length());
+            bedrockPrefix = "item.";
+        } else if (javaKey.startsWith("block.minecraft.")) {
+            javaId = javaKey.substring("block.minecraft.".length());
+            bedrockPrefix = "tile.";
+        } else if (javaKey.startsWith("entity.minecraft.")) {
+            javaId = javaKey.substring("entity.minecraft.".length());
+            bedrockPrefix = "entity.";
+        } else {
+            return List.of(javaKey);
+        }
+
+        // Keys with additional path elements (e.g. tooltips or potion effects) need an
+        // explicit mapping and are not handled by the fallback.
+        if (javaId.isEmpty() || javaId.indexOf('.') >= 0) {
+            return List.of(javaKey);
+        }
+
+        String bedrockKey = bedrockPrefix + javaId + ".name";
+        if (LanguageKeyMapper.isMappedTarget(bedrockKey)) {
+            // Do not let an unmapped or legacy Java key override content that is already
+            // mapped from its canonical Java key.
+            return List.of(javaKey);
+        }
+
+        return List.of(bedrockKey);
     }
 
     @Override
