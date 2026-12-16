@@ -33,7 +33,10 @@ import org.geysermc.pack.converter.pipeline.CombineContext;
 import org.geysermc.pack.converter.pipeline.ConversionContext;
 import team.unnamed.creative.lang.Language;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -45,18 +48,24 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
 
     @Override
     public BedrockLanguage convert(Language language, ConversionContext context) throws Exception {
-        Map<String, String> strings = language.translations();
+        Map<String, String> translations = language.translations();
+        Map<String, String> strings = new LinkedHashMap<>();
 
-        for (Map.Entry<String, String> entry : strings.entrySet()) {
-            String value = entry.getValue();
+        // Sort the keys so that keys which map to the same Bedrock key are resolved consistently.
+        List<String> javaKeys = new ArrayList<>(translations.keySet());
+        Collections.sort(javaKeys);
 
-            // Replace %d with %s
-            value = value.replace("%d", "%s");
+        for (String javaKey : javaKeys) {
+            String value = convertValue(translations.get(javaKey));
 
-            // Replace `%x$s` with `%x`
-            value = POSITIONAL_STRING_REPLACEMENT.matcher(value).replaceAll("%$1");
+            List<String> bedrockKeys = LanguageKeyMapper.map(javaKey);
+            if (bedrockKeys == null) {
+                bedrockKeys = List.of(javaKey);
+            }
 
-            entry.setValue(value);
+            for (String bedrockKey : bedrockKeys) {
+                strings.putIfAbsent(bedrockKey, value);
+            }
         }
 
         String languageKey = language.key().value();
@@ -67,6 +76,14 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
         }
 
         return new BedrockLanguage(languageKey, strings);
+    }
+
+    private static String convertValue(String value) {
+        // Replace %d with %s
+        value = value.replace("%d", "%s");
+
+        // Replace `%x$s` with `%x`
+        return POSITIONAL_STRING_REPLACEMENT.matcher(value).replaceAll("%$1");
     }
 
     @Override

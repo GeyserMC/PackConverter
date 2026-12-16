@@ -240,4 +240,5 @@ gradle-app.setting
 .idea/*
 !.idea/copyright/
 
-test/
+# Local test packs, not Java test sources
+/test/
