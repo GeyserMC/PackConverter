@@ -30,10 +30,8 @@ import org.geysermc.pack.converter.util.JsonMappings;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Maps Java Edition translation keys to the keys Bedrock Edition uses for the same content.
@@ -43,10 +41,13 @@ import java.util.Set;
  * their English value; when multiple Bedrock keys share that value, the key whose path most
  * closely resembles the Java identifier is preferred. Some Java keys map to multiple Bedrock
  * keys because Bedrock keeps both legacy and flattened variants of the same name.</p>
+ *
+ * <p>Regenerate the mapping with {@code converter/scripts/generate_language_mappings.py}.
+ * See {@code mappings/languages.md} for the source versions, matching rules and explicit
+ * overrides.</p>
  */
 final class LanguageKeyMapper {
     private static final Map<String, List<String>> MAPPINGS = loadMappings();
-    private static final Set<String> MAPPED_TARGETS = collectTargets();
 
     private LanguageKeyMapper() {
     }
@@ -59,25 +60,11 @@ final class LanguageKeyMapper {
         return MAPPINGS.get(javaKey);
     }
 
-    /**
-     * Checks if the given key is the target of a mapping. Such keys should not be guessed
-     * as fallback targets for unrelated Java keys.
-     */
-    static boolean isMappedTarget(String key) {
-        return MAPPED_TARGETS.contains(key);
-    }
-
     private static Map<String, List<String>> loadMappings() {
         Map<String, List<String>> mappings = new HashMap<>();
         for (Map.Entry<String, List<String>> entry : JsonMappings.getMapping("languages").entrySet()) {
             mappings.put(entry.getKey(), entry.getValue());
         }
         return Map.copyOf(mappings);
-    }
-
-    private static Set<String> collectTargets() {
-        Set<String> targets = new HashSet<>();
-        MAPPINGS.values().forEach(targets::addAll);
-        return Set.copyOf(targets);
     }
 }

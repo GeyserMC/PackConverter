@@ -754,8 +754,8 @@
     "block.minecraft.birch_wall_sign": "tile.birch_wall_sign.name",
     "block.minecraft.birch_wood": "tile.wood.birch.name",
     "block.minecraft.black_banner": [
-        "tile.standing_banner.black.name",
-        "item.banner.black.name"
+        "item.banner.black.name",
+        "tile.standing_banner.black.name"
     ],
     "block.minecraft.black_bed": "item.bed.black.name",
     "block.minecraft.black_candle": "tile.black_candle.name",
@@ -782,8 +782,8 @@
     "block.minecraft.blackstone_wall": "tile.blackstone_wall.name",
     "block.minecraft.blast_furnace": "tile.blast_furnace.name",
     "block.minecraft.blue_banner": [
-        "tile.standing_banner.blue.name",
-        "item.banner.blue.name"
+        "item.banner.blue.name",
+        "tile.standing_banner.blue.name"
     ],
     "block.minecraft.blue_bed": "item.bed.blue.name",
     "block.minecraft.blue_candle": "tile.blue_candle.name",
@@ -819,8 +819,8 @@
     "block.minecraft.bricks": "tile.brick_block.name",
     "block.minecraft.brittle_ice": "tile.brittle_ice.name",
     "block.minecraft.brown_banner": [
-        "tile.standing_banner.brown.name",
-        "item.banner.brown.name"
+        "item.banner.brown.name",
+        "tile.standing_banner.brown.name"
     ],
     "block.minecraft.brown_bed": "item.bed.brown.name",
     "block.minecraft.brown_candle": "tile.brown_candle.name",
@@ -1009,8 +1009,8 @@
     "block.minecraft.cut_sandstone": "tile.sandstone.cut.name",
     "block.minecraft.cut_sandstone_slab": "tile.stone_slab4.cut_sandstone.name",
     "block.minecraft.cyan_banner": [
-        "tile.standing_banner.cyan.name",
-        "item.banner.cyan.name"
+        "item.banner.cyan.name",
+        "tile.standing_banner.cyan.name"
     ],
     "block.minecraft.cyan_bed": "item.bed.cyan.name",
     "block.minecraft.cyan_candle": "tile.cyan_candle.name",
@@ -1188,8 +1188,8 @@
     "block.minecraft.grass_block": "tile.grass.name",
     "block.minecraft.gravel": "tile.gravel.name",
     "block.minecraft.gray_banner": [
-        "tile.standing_banner.gray.name",
-        "item.banner.gray.name"
+        "item.banner.gray.name",
+        "tile.standing_banner.gray.name"
     ],
     "block.minecraft.gray_bed": "item.bed.gray.name",
     "block.minecraft.gray_candle": "tile.gray_candle.name",
@@ -1211,8 +1211,8 @@
     "block.minecraft.gray_wool_slab": "tile.gray_wool_slab.name",
     "block.minecraft.gray_wool_stairs": "tile.gray_wool_stairs.name",
     "block.minecraft.green_banner": [
-        "tile.standing_banner.green.name",
-        "item.banner.green.name"
+        "item.banner.green.name",
+        "tile.standing_banner.green.name"
     ],
     "block.minecraft.green_bed": "item.bed.green.name",
     "block.minecraft.green_candle": "tile.green_candle.name",
@@ -1306,8 +1306,8 @@
     "block.minecraft.lever": "tile.lever.name",
     "block.minecraft.light": "tile.light_block.name",
     "block.minecraft.light_blue_banner": [
-        "tile.standing_banner.lightBlue.name",
-        "item.banner.lightBlue.name"
+        "item.banner.lightBlue.name",
+        "tile.standing_banner.lightBlue.name"
     ],
     "block.minecraft.light_blue_bed": "item.bed.lightBlue.name",
     "block.minecraft.light_blue_candle": "tile.light_blue_candle.name",
@@ -1329,8 +1329,8 @@
     "block.minecraft.light_blue_wool_slab": "tile.light_blue_wool_slab.name",
     "block.minecraft.light_blue_wool_stairs": "tile.light_blue_wool_stairs.name",
     "block.minecraft.light_gray_banner": [
-        "tile.standing_banner.silver.name",
-        "item.banner.silver.name"
+        "item.banner.silver.name",
+        "tile.standing_banner.silver.name"
     ],
     "block.minecraft.light_gray_bed": "item.bed.silver.name",
     "block.minecraft.light_gray_candle": "tile.light_gray_candle.name",
@@ -1357,8 +1357,8 @@
     "block.minecraft.lily_of_the_valley": "tile.red_flower.lilyOfTheValley.name",
     "block.minecraft.lily_pad": "tile.waterlily.name",
     "block.minecraft.lime_banner": [
-        "tile.standing_banner.lime.name",
-        "item.banner.lime.name"
+        "item.banner.lime.name",
+        "tile.standing_banner.lime.name"
     ],
     "block.minecraft.lime_bed": "item.bed.lime.name",
     "block.minecraft.lime_candle": "tile.lime_candle.name",
@@ -1382,8 +1382,8 @@
     "block.minecraft.lodestone": "tile.lodestone.name",
     "block.minecraft.loom": "tile.loom.name",
     "block.minecraft.magenta_banner": [
-        "tile.standing_banner.magenta.name",
-        "item.banner.magenta.name"
+        "item.banner.magenta.name",
+        "tile.standing_banner.magenta.name"
     ],
     "block.minecraft.magenta_bed": "item.bed.magenta.name",
     "block.minecraft.magenta_candle": "tile.magenta_candle.name",
@@ -1498,8 +1498,8 @@
     "block.minecraft.ominous_banner": "item.banner.illager_captain.name",
     "block.minecraft.open_eyeblossom": "tile.open_eyeblossom.name",
     "block.minecraft.orange_banner": [
-        "tile.standing_banner.orange.name",
-        "item.banner.orange.name"
+        "item.banner.orange.name",
+        "tile.standing_banner.orange.name"
     ],
     "block.minecraft.orange_bed": "item.bed.orange.name",
     "block.minecraft.orange_candle": "tile.orange_candle.name",
@@ -1580,8 +1580,8 @@
     "block.minecraft.peony": "tile.double_plant.paeonia.name",
     "block.minecraft.piglin_head": "item.skull.piglin.name",
     "block.minecraft.pink_banner": [
-        "tile.standing_banner.pink.name",
-        "item.banner.pink.name"
+        "item.banner.pink.name",
+        "tile.standing_banner.pink.name"
     ],
     "block.minecraft.pink_bed": "item.bed.pink.name",
     "block.minecraft.pink_candle": "tile.pink_candle.name",
@@ -1695,8 +1695,8 @@
     "block.minecraft.pumpkin": "tile.pumpkin.name",
     "block.minecraft.pumpkin_stem": "tile.pumpkin_stem.name",
     "block.minecraft.purple_banner": [
-        "tile.standing_banner.purple.name",
-        "item.banner.purple.name"
+        "item.banner.purple.name",
+        "tile.standing_banner.purple.name"
     ],
     "block.minecraft.purple_bed": "item.bed.purple.name",
     "block.minecraft.purple_candle": "tile.purple_candle.name",
@@ -1731,8 +1731,8 @@
     "block.minecraft.raw_gold_block": "tile.raw_gold_block.name",
     "block.minecraft.raw_iron_block": "tile.raw_iron_block.name",
     "block.minecraft.red_banner": [
-        "tile.standing_banner.red.name",
-        "item.banner.red.name"
+        "item.banner.red.name",
+        "tile.standing_banner.red.name"
     ],
     "block.minecraft.red_bed": "item.bed.red.name",
     "block.minecraft.red_candle": "tile.red_candle.name",
@@ -2071,8 +2071,8 @@
     "block.minecraft.weeping_vines": "tile.weeping_vines.name",
     "block.minecraft.wet_sponge": "tile.sponge.wet.name",
     "block.minecraft.white_banner": [
-        "tile.standing_banner.white.name",
-        "item.banner.white.name"
+        "item.banner.white.name",
+        "tile.standing_banner.white.name"
     ],
     "block.minecraft.white_bed": "item.bed.white.name",
     "block.minecraft.white_candle": "tile.white_candle.name",
@@ -2098,8 +2098,8 @@
     "block.minecraft.wither_rose": "tile.wither_rose.name",
     "block.minecraft.wither_skeleton_skull": "item.skull.wither.name",
     "block.minecraft.yellow_banner": [
-        "tile.standing_banner.yellow.name",
-        "item.banner.yellow.name"
+        "item.banner.yellow.name",
+        "tile.standing_banner.yellow.name"
     ],
     "block.minecraft.yellow_bed": "item.bed.yellow.name",
     "block.minecraft.yellow_candle": "tile.yellow_candle.name",
@@ -2756,7 +2756,6 @@
     "item.minecraft.music_disc_far.desc": "item.record_far.desc",
     "item.minecraft.music_disc_flurry": "item.record.name",
     "item.minecraft.music_disc_lava_chicken": "item.record.name",
-    "item.minecraft.music_disc_lava_chicken.desc": "item.record_lava_chicken.desc",
     "item.minecraft.music_disc_mall": "item.record.name",
     "item.minecraft.music_disc_mall.desc": "item.record_mall.desc",
     "item.minecraft.music_disc_mellohi": "item.record.name",
@@ -2774,7 +2773,6 @@
     "item.minecraft.music_disc_strad": "item.record.name",
     "item.minecraft.music_disc_strad.desc": "item.record_strad.desc",
     "item.minecraft.music_disc_tears": "item.record.name",
-    "item.minecraft.music_disc_tears.desc": "item.record_tears.desc",
     "item.minecraft.music_disc_wait": "item.record.name",
     "item.minecraft.music_disc_wait.desc": "item.record_wait.desc",
     "item.minecraft.music_disc_ward": "item.record.name",
@@ -3102,5 +3100,28 @@
     "item.minecraft.zombie_nautilus_spawn_egg": "item.spawn_egg.entity.zombie_nautilus.name",
     "item.minecraft.zombie_spawn_egg": "item.spawn_egg.entity.zombie.name",
     "item.minecraft.zombie_villager_spawn_egg": "item.spawn_egg.entity.zombie_villager.name",
-    "item.minecraft.zombified_piglin_spawn_egg": "item.spawn_egg.entity.zombie_pigman.name"
+    "item.minecraft.zombified_piglin_spawn_egg": "item.spawn_egg.entity.zombie_pigman.name",
+    "jukebox_song.minecraft.11": "item.record_11.desc",
+    "jukebox_song.minecraft.13": "item.record_13.desc",
+    "jukebox_song.minecraft.5": "item.record_5.desc",
+    "jukebox_song.minecraft.blocks": "item.record_blocks.desc",
+    "jukebox_song.minecraft.bounce": "item.record_bounce.desc",
+    "jukebox_song.minecraft.cat": "item.record_cat.desc",
+    "jukebox_song.minecraft.chirp": "item.record_chirp.desc",
+    "jukebox_song.minecraft.creator": "item.record_creator.desc",
+    "jukebox_song.minecraft.creator_music_box": "item.record_creator_music_box.desc",
+    "jukebox_song.minecraft.far": "item.record_far.desc",
+    "jukebox_song.minecraft.flurry": "item.record_flurry.desc",
+    "jukebox_song.minecraft.lava_chicken": "item.record_lava_chicken.desc",
+    "jukebox_song.minecraft.mall": "item.record_mall.desc",
+    "jukebox_song.minecraft.mellohi": "item.record_mellohi.desc",
+    "jukebox_song.minecraft.otherside": "item.record_otherside.desc",
+    "jukebox_song.minecraft.pigstep": "item.record_pigstep.desc",
+    "jukebox_song.minecraft.precipice": "item.record_precipice.desc",
+    "jukebox_song.minecraft.relic": "item.record_relic.desc",
+    "jukebox_song.minecraft.stal": "item.record_stal.desc",
+    "jukebox_song.minecraft.strad": "item.record_strad.desc",
+    "jukebox_song.minecraft.tears": "item.record_tears.desc",
+    "jukebox_song.minecraft.wait": "item.record_wait.desc",
+    "jukebox_song.minecraft.ward": "item.record_ward.desc"
 }

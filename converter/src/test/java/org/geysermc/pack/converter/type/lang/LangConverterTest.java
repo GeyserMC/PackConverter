@@ -33,6 +33,7 @@ import org.junit.jupiter.api.Test;
 import team.unnamed.creative.lang.Language;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -204,15 +205,6 @@ class LangConverterTest {
         translations.put("gui.done", "Done");
         translations.put("block.minecraft.bed.no_sleep", "You can sleep only at night or during thunderstorms");
         translations.put("item.minecraft.debug_stick.empty", "%s has no properties");
-
-        BedrockLanguage language = convert("en_us", translations);
-
-        assertEquals(translations, language.strings());
-    }
-
-    @Test
-    void fallsBackForVanillaKeysMissingFromTheMapping() throws Exception {
-        Map<String, String> translations = new LinkedHashMap<>();
         translations.put("item.minecraft.new_item", "New Item");
         translations.put("block.minecraft.new_block", "New Block");
         translations.put("entity.minecraft.new_entity", "New Entity");
@@ -221,14 +213,31 @@ class LangConverterTest {
         // tile.grass.name is already the target of block.minecraft.grass_block, so the
         // legacy block.minecraft.grass key must not override it.
         translations.put("block.minecraft.grass", "Grass");
+        // These descriptions were moved to jukebox_song.minecraft.* keys.
+        translations.put("item.minecraft.music_disc_lava_chicken.desc", "Hyper Potions - Lava Chicken");
+        translations.put("item.minecraft.music_disc_tears.desc", "Amos Roddy - Tears");
 
+        BedrockLanguage language = convert("en_us", translations);
+
+        assertEquals(translations, language.strings());
+    }
+
+    @Test
+    void convertsJukeboxSongDescriptions() throws Exception {
+        List<String> songs = List.of(
+                "11", "13", "5", "blocks", "bounce", "cat", "chirp", "creator",
+                "creator_music_box", "far", "flurry", "lava_chicken", "mall",
+                "mellohi", "otherside", "pigstep", "precipice", "relic", "stal",
+                "strad", "tears", "wait", "ward"
+        );
+
+        Map<String, String> translations = new LinkedHashMap<>();
         Map<String, String> expected = new LinkedHashMap<>();
-        expected.put("item.new_item.name", "New Item");
-        expected.put("tile.new_block.name", "New Block");
-        expected.put("entity.new_entity.name", "New Entity");
-        expected.put("tile.redstone_wire.name", "Redstone Wire");
-        expected.put("item.minecraft.new_item.extra", "Not a content key");
-        expected.put("block.minecraft.grass", "Grass");
+        for (String song : songs) {
+            String description = "Description for " + song;
+            translations.put("jukebox_song.minecraft." + song, description);
+            expected.put("item.record_" + song + ".desc", description);
+        }
 
         assertEquals(expected, convert("en_us", translations).strings());
     }

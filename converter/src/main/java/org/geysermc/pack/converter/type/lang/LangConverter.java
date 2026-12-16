@@ -60,7 +60,7 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
 
             List<String> bedrockKeys = LanguageKeyMapper.map(javaKey);
             if (bedrockKeys == null) {
-                bedrockKeys = fallbackKeys(javaKey);
+                bedrockKeys = List.of(javaKey);
             }
 
             for (String bedrockKey : bedrockKeys) {
@@ -84,44 +84,6 @@ public class LangConverter implements AssetConverter<Language, BedrockLanguage>,
 
         // Replace `%x$s` with `%x`
         return POSITIONAL_STRING_REPLACEMENT.matcher(value).replaceAll("%$1");
-    }
-
-    /**
-     * Returns the Bedrock key to use for a Java key that is not covered by the generated
-     * mapping. Vanilla item, block and entity keys added after the mapping was generated
-     * are converted to their simplest Bedrock equivalent. Everything else is left alone.
-     */
-    private static List<String> fallbackKeys(String javaKey) {
-        String javaId;
-        String bedrockPrefix;
-
-        if (javaKey.startsWith("item.minecraft.")) {
-            javaId = javaKey.substring("item.minecraft.".length());
-            bedrockPrefix = "item.";
-        } else if (javaKey.startsWith("block.minecraft.")) {
-            javaId = javaKey.substring("block.minecraft.".length());
-            bedrockPrefix = "tile.";
-        } else if (javaKey.startsWith("entity.minecraft.")) {
-            javaId = javaKey.substring("entity.minecraft.".length());
-            bedrockPrefix = "entity.";
-        } else {
-            return List.of(javaKey);
-        }
-
-        // Keys with additional path elements (e.g. tooltips or potion effects) need an
-        // explicit mapping and are not handled by the fallback.
-        if (javaId.isEmpty() || javaId.indexOf('.') >= 0) {
-            return List.of(javaKey);
-        }
-
-        String bedrockKey = bedrockPrefix + javaId + ".name";
-        if (LanguageKeyMapper.isMappedTarget(bedrockKey)) {
-            // Do not let an unmapped or legacy Java key override content that is already
-            // mapped from its canonical Java key.
-            return List.of(javaKey);
-        }
-
-        return List.of(bedrockKey);
     }
 
     @Override
