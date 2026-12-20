@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 GeyserMC. http://geysermc.org
+ * Copyright (c) 2019-2026 GeyserMC. http://geysermc.org
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -26,6 +26,7 @@
 
 package org.geysermc.pack.converter.type.texture;
 
+import net.kyori.adventure.key.Key;
 import org.geysermc.pack.bedrock.resource.BedrockResourcePack;
 import org.geysermc.pack.converter.pipeline.AssetCombiner;
 import org.geysermc.pack.converter.pipeline.AssetConverter;
@@ -117,7 +118,8 @@ public class TextureConverter implements AssetExtractor<Texture>, AssetConverter
         int slashIndex = relativePath.indexOf('/');
         String javaRoot = slashIndex != -1 ? relativePath.substring(0, slashIndex) : "";
 
-        List<String> mapping = mappings.map(relativePath);
+        // Only apply the mappings to vanilla textures, as they aren't designed for modded ones
+        List<String> mapping = texture.key().namespace().equals(Key.MINECRAFT_NAMESPACE) ? mappings.map(relativePath) : List.of(relativePath);
         List<String> transformedOutputs = new ArrayList<>();
         for (String item : mapping) {
             // Mappings without a root directory are relative to the java texture's own root
