@@ -82,12 +82,8 @@ public abstract class GridSpritesheetParticleTransformer implements TextureTrans
                 String javaPath = javaPaths[k++];
                 Key key = javaPath == null ? null : KeyUtil.key(Key.MINECRAFT_NAMESPACE, javaPath);
                 Texture texture = context.pollOrPeekVanilla(key);
-                itemDatas.add(new ItemData(
-                        key,
-                        texture,
-                        j * particleWidth,
-                        i * particleHeight
-                ));
+                BufferedImage image = texture == null ? null : this.preProcessImage(this.readImage(texture));
+                itemDatas.add(new ItemData(key, image, j, i));
 
                 if (texture != null) anyTexturePresent = true;
             }
@@ -97,19 +93,26 @@ public abstract class GridSpritesheetParticleTransformer implements TextureTrans
 
         context.debug(String.format("Creating particle spritesheet %s", this.bedrockPath));
 
-        BufferedImage image = new BufferedImage(columns * particleWidth, rows * particleHeight, BufferedImage.TYPE_INT_ARGB);
+        // Size cells from the largest frame so HD packs keep their resolution; smaller (e.g. vanilla fallback) frames are scaled up to fit
+        float scale = 1;
+        for (ItemData itemData : itemDatas) {
+            if (itemData.image() != null) scale = Math.max(scale, (float) itemData.image().getWidth() / particleWidth);
+        }
+        int cellWidth = Math.round(particleWidth * scale);
+        int cellHeight = Math.round(particleHeight * scale);
+
+        BufferedImage image = new BufferedImage(columns * cellWidth, rows * cellHeight, BufferedImage.TYPE_INT_ARGB);
         Graphics g = image.getGraphics();
 
         for (ItemData itemData : itemDatas) {
-            if (itemData.texture() == null) {
+            if (itemData.image() == null) {
                 context.warn("%s is missing. Please report this.".formatted(itemData.key()));
                 continue;
             }
 
-            BufferedImage javaImage = this.preProcessImage(this.readImage(itemData.texture()));
-
-            g.drawImage(javaImage, itemData.x(), itemData.y(), null);
+            g.drawImage(itemData.image(), itemData.column() * cellWidth, itemData.row() * cellHeight, cellWidth, cellHeight, null);
         }
+        g.dispose();
 
         context.offer(KeyUtil.key(Key.MINECRAFT_NAMESPACE, this.bedrockPath), image, "png");
     }
@@ -118,7 +121,7 @@ public abstract class GridSpritesheetParticleTransformer implements TextureTrans
         return image;
     }
 
-    private record ItemData(@Nullable Key key, @Nullable Texture texture, int x, int y) {}
+    private record ItemData(@Nullable Key key, @Nullable BufferedImage image, int column, int row) {}
 
     public static abstract class Row extends GridSpritesheetParticleTransformer {
         public Row(String bedrockPath, int particleWidth, int particleHeight, String javaPath, int amount) {
