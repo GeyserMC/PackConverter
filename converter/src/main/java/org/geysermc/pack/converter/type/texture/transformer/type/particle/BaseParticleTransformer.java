@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023 GeyserMC. http://geysermc.org
+ * Copyright (c) 2019-2026 GeyserMC. http://geysermc.org
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -49,6 +49,7 @@ import java.util.Map;
 public class BaseParticleTransformer implements TextureTransformer {
     private static final String PATH = "particle";
     private static final String OUTPUT = "particles.png";
+    private static final int GRID_SIZE = 16; // Bedrock particles.png is a 16x16 grid of sprites
 
     private static final List<TextureData> TEXTURES = List.of(
             new AtlasTextureData("generic", 8),
@@ -105,8 +106,8 @@ public class BaseParticleTransformer implements TextureTransformer {
                 if (spriteSize == -1) {
                     spriteSize = image.getWidth(null);
                     
-                    vanillaSprite = ImageUtil.resize(vanillaSprite, spriteSize * spriteSize, spriteSize * spriteSize);
-                    occupiedSectors = new int[spriteSize * spriteSize][spriteSize * spriteSize];
+                    vanillaSprite = ImageUtil.resize(vanillaSprite, spriteSize * GRID_SIZE, spriteSize * GRID_SIZE);
+                    occupiedSectors = new int[GRID_SIZE][GRID_SIZE];
                     break;
                 }
             }
@@ -141,7 +142,7 @@ public class BaseParticleTransformer implements TextureTransformer {
         }
         
         BufferedImage spriteImage = spritesheet.compile();
-        int expectedSize = spriteSize * spriteSize;
+        int expectedSize = spriteSize * GRID_SIZE;
         if (spriteImage.getWidth() != expectedSize || spriteImage.getHeight() != expectedSize) {
             context.warn(String.format("Expected sprite image to be %dx%d, but was %dx%d. Automatically expanding canvas (this may cause issues).", expectedSize, expectedSize, spriteImage.getWidth(), spriteImage.getHeight()));
             spriteImage = ImageUtil.expandCanvas(spriteImage, expectedSize, expectedSize);
