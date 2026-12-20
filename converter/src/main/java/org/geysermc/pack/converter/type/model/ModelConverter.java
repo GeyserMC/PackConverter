@@ -101,7 +101,7 @@ public record ModelConverter(boolean convertItemModels) implements AssetExtracto
         Geometry geometry = new Geometry();
 
         String namespace = model.key().namespace();
-        String fileName = value.substring(value.lastIndexOf('/') + 1);
+        String fileName = value.substring(value.indexOf('/') + 1).replace('/', '.');
 
         String geoName = (namespace.equals(Key.MINECRAFT_NAMESPACE) ? "" : namespace + ".") + fileName;
 
