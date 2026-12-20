@@ -28,12 +28,14 @@ package org.geysermc.pack.converter.util;
 
 import org.geysermc.pack.converter.PackConverter;
 
+import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,6 +48,7 @@ import java.util.zip.ZipOutputStream;
  * From https://stackoverflow.com/a/15970455/5299903
  */
 public class ZipUtils {
+    private static final int ZIP_BATCH_SIZE = 64;
 
     private final List <String> fileList = new ArrayList<>();
     private final PackConverter packConverter;
@@ -57,43 +60,31 @@ public class ZipUtils {
     }
 
     public void zipIt(LogListener listener, String zipFile) {
-        byte[] buffer = new byte[1024];
-        String source = sourceFolder.getName();
-        FileOutputStream fos = null;
-        ZipOutputStream zos = null;
-        try {
-            fos = new FileOutputStream(zipFile);
-            zos = new ZipOutputStream(fos);
+        listener.debug("Output to zip " + zipFile);
 
-            listener.debug("Output to zip " + zipFile);
-            FileInputStream in = null;
-
-            for (String file: this.fileList) {
-                listener.debug("File added " + file);
-                ZipEntry ze = new ZipEntry(file);
-                zos.putNextEntry(ze);
-                try {
-                    in = new FileInputStream(sourceFolder + File.separator + file);
-                    int len;
-                    while ((len = in .read(buffer)) > 0) {
-                        zos.write(buffer, 0, len);
+        // Opening files is the slow part (especially on Windows), so read them in parallel and write sequentially.
+        // Batched so only a few files are held in memory at once.
+        try (ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(zipFile), 1 << 16))) {
+            for (int start = 0; start < this.fileList.size(); start += ZIP_BATCH_SIZE) {
+                List<String> batch = this.fileList.subList(start, Math.min(start + ZIP_BATCH_SIZE, this.fileList.size()));
+                List<byte[]> contents = batch.parallelStream().map(file -> {
+                    try {
+                        return Files.readAllBytes(sourceFolder.toPath().resolve(file));
+                    } catch (IOException e) {
+                        throw new UncheckedIOException(e);
                     }
-                } finally {
-                    if (in != null)
-                        in.close();
+                }).toList();
+
+                for (int i = 0; i < batch.size(); i++) {
+                    listener.debug("File added " + batch.get(i));
+                    zos.putNextEntry(new ZipEntry(batch.get(i)));
+                    zos.write(contents.get(i));
+                    zos.closeEntry();
                 }
             }
-
-            zos.closeEntry();
             listener.debug("Folder successfully compressed");
-        } catch (IOException ex) {
+        } catch (IOException | UncheckedIOException ex) {
             ex.printStackTrace();
-        } finally {
-            try {
-                zos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
         }
     }
 

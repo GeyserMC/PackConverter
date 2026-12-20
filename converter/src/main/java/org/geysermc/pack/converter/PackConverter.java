@@ -48,6 +48,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
+import java.util.stream.Stream;
 
 /**
  * Handles the conversion of a resource pack.
@@ -354,6 +355,17 @@ public final class PackConverter {
      * Silently fails.
      */
     private void cleanup() {
+        // Delete files in parallel first, deleting one at a time is slow on Windows
+        try (Stream<Path> walk = Files.walk(tmpDir)) {
+            walk.filter(Files::isRegularFile).toList().parallelStream().forEach(file -> {
+                try {
+                    Files.deleteIfExists(file);
+                } catch (IOException ignored) {
+                }
+            });
+        } catch (IOException ignored) {
+        }
+
         try {
             PathUtils.delete(tmpDir);
         } catch (IOException ignored) {

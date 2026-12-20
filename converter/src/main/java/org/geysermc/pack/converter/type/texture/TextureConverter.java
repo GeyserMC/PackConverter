@@ -50,7 +50,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -147,6 +146,8 @@ public class TextureConverter implements AssetExtractor<Texture>, AssetConverter
 
         Set<String> exportedPaths = new HashSet<>();
 
+        // Work out outputs sequentially (order decides conflicts), then write textures in parallel
+        List<Map.Entry<TransformedTexture, List<Path>>> toExport = new ArrayList<>();
         for (TransformedTexture textureToExport : transformedTextures) {
             String bedrockDirectory = "%s/%s";
             if (context.textureSubDirectory() != null) {
@@ -179,13 +180,19 @@ public class TextureConverter implements AssetExtractor<Texture>, AssetConverter
                 outputs.add(output);
             }
 
+            toExport.add(Map.entry(textureToExport, outputs));
+        }
+
+        toExport.parallelStream().forEach(entry -> {
+            TransformedTexture textureToExport = entry.getKey();
+            List<Path> outputs = entry.getValue();
             try {
                 byte[] bytes = textureToExport.texture().data().toByteArray();
 
                 BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
                 if (image == null) {
                     context.warn("Invalid texture " + texturePath + "!");
-                    continue;
+                    return;
                 }
 
                 for (Path output : outputs) {
@@ -217,13 +224,12 @@ public class TextureConverter implements AssetExtractor<Texture>, AssetConverter
 
                     Files.createDirectories(output.getParent());
 
-                    try (OutputStream stream = Files.newOutputStream(output)) {
-                        ImageIO.write(bedrockImage, "png", stream);
-                    }
+                    // File overload skips ImageIO's temp cache file for streams
+                    ImageIO.write(bedrockImage, "png", output.toFile());
                 }
             } catch (IOException exception) {
                 context.error("Failed to write texture " + textureToExport.texture().key() + "!", exception);
             }
-        }
+        });
     }
 }
