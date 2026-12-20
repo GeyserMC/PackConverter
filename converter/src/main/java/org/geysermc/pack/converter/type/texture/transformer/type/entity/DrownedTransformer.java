@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023 GeyserMC. http://geysermc.org
+ * Copyright (c) 2019-2026 GeyserMC. http://geysermc.org
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -41,21 +41,31 @@ import java.io.IOException;
 
 @AutoService(TextureTransformer.class)
 public class DrownedTransformer implements TextureTransformer {
-    private static final String DROWNED_TEXTURE = "drowned";
-    private static final String DROWNED_OUTER_LAYER_TEXTURE = "drowned_outer_layer";
-    
     private static final String TEXTURE_PATH = "entity/zombie/%s.png";
-    
+
+    private final String baseTexture;
+    private final String outerLayerTexture;
+
+    public DrownedTransformer() {
+        this("drowned", "drowned_outer_layer");
+    }
+
+    // Bedrock bakes the zombie-style outer layer into the base texture, shared with other zombie variants
+    protected DrownedTransformer(String baseTexture, String outerLayerTexture) {
+        this.baseTexture = baseTexture;
+        this.outerLayerTexture = outerLayerTexture;
+    }
+
     @Override
     public void transform(@NotNull TransformContext context) throws IOException {
-        Texture drownedTexture = context.poll(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, DROWNED_TEXTURE)));
-        Texture outerLayerTexture = context.poll(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, DROWNED_OUTER_LAYER_TEXTURE)));
-        
+        Texture drownedTexture = context.poll(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, this.baseTexture)));
+        Texture outerLayerTexture = context.poll(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, this.outerLayerTexture)));
+
         if (drownedTexture == null || outerLayerTexture == null) {
             return;
         }
-        
-        context.debug("Converting drowned texture");
+
+        context.debug("Converting " + this.baseTexture + " texture");
 
         BufferedImage fromImage = this.readImage(drownedTexture);
         BufferedImage overlayImage = ImageUtil.ensureMinWidth(this.readImage(outerLayerTexture), 64);
@@ -72,6 +82,6 @@ public class DrownedTransformer implements TextureTransformer {
         graphics.drawImage(ImageUtil.crop(overlayImage, (int) (16 * factor), (int) (48 * factor), (int) (16 * factor), (int) (16 * factor)), 0, (int) (48 * factor), null);
         graphics.drawImage(ImageUtil.crop(overlayImage, (int) (32 * factor), (int) (48 * factor), (int) (16 * factor), (int) (16 * factor)), (int) (48 * factor), (int) (48 * factor), null);
 
-        context.offer(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, DROWNED_TEXTURE)), newImage, "png");
+        context.offer(KeyUtil.key(Key.MINECRAFT_NAMESPACE, String.format(TEXTURE_PATH, this.baseTexture)), newImage, "png");
     }
 }

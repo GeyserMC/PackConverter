@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023 GeyserMC. http://geysermc.org
+ * Copyright (c) 2019-2026 GeyserMC. http://geysermc.org
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -63,7 +63,7 @@ public final class VanillaPackProvider {
 
     private static final List<String> REQUIRED_ASSETS = List.of(); // While not used yet, it's possible we will need other assets as some point
 
-    public static final String DEFAULT_VERSION = "26.3";
+    public static final String DEFAULT_VERSION = "26.4.1";
 
     /**
      * Downloads the vanilla jar from Mojang's servers using {@link #DEFAULT_VERSION}.
