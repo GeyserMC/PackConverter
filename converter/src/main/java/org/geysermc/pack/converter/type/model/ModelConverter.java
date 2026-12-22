@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 GeyserMC. http://geysermc.org
+ * Copyright (c) 2019-2026 GeyserMC. http://geysermc.org
  *
  *  Permission is hereby granted, free of charge, to any person obtaining a copy
  *  of this software and associated documentation files (the "Software"), to deal
@@ -32,6 +32,7 @@ import org.geysermc.pack.bedrock.resource.models.entity.ModelEntity;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.Geometry;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.Bones;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.Description;
+import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.ItemDisplayTransforms;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.bones.Cubes;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.bones.cubes.Uv;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.bones.cubes.uv.Down;
@@ -52,18 +53,20 @@ import team.unnamed.creative.base.CubeFace;
 import team.unnamed.creative.model.Element;
 import team.unnamed.creative.model.ElementFace;
 import team.unnamed.creative.model.ElementRotation;
+import team.unnamed.creative.model.ItemTransform;
 import team.unnamed.creative.model.Model;
 import team.unnamed.creative.texture.TextureUV;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public record ModelConverter(boolean convertItemModels) implements AssetExtractor<Model>, AssetConverter<Model, BedrockModel>, AssetCombiner<BedrockModel> {
     public static final ModelConverter INSTANCE = new ModelConverter(false);
 
-    private static final String FORMAT_VERSION = "1.21.0";
+    private static final String FORMAT_VERSION = "1.26.40";
     private static final String GEOMETRY_FORMAT = "geometry.%s";
 
     private static final float[] ELEMENT_OFFSET = new float[] { 8, 0, 8 };
@@ -171,6 +174,18 @@ public record ModelConverter(boolean convertItemModels) implements AssetExtracto
         }
 
         geometry.bones(bones);
+
+        // Bedrock applies these the same way Java does, so we can just copy them over
+        for (Map.Entry<ItemTransform.Type, ItemTransform> entry : model.display().entrySet()) {
+            // Bedrock's own shelf placement already matches Java's
+            if (entry.getKey() == ItemTransform.Type.ON_SHELF) continue;
+
+            ItemDisplayTransforms transform = new ItemDisplayTransforms();
+            transform.rotation(entry.getValue().rotation().toArray());
+            transform.translation(entry.getValue().translation().toArray());
+            transform.scale(entry.getValue().scale().toArray());
+            geometry.itemDisplayTransforms().put(entry.getKey().name().toLowerCase(Locale.ROOT), transform);
+        }
 
         modelEntity.geometry(List.of(geometry));
 

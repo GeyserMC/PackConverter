@@ -3,7 +3,9 @@ package org.geysermc.pack.bedrock.resource.models.entity.modelentity;
 import com.google.gson.annotations.SerializedName;
 import java.lang.String;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.Bones;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.Description;
 import org.geysermc.pack.bedrock.resource.models.entity.modelentity.geometry.ItemDisplayTransforms;
@@ -21,7 +23,7 @@ public class Geometry {
   public String cape;
 
   @SerializedName("item_display_transforms")
-  public ItemDisplayTransforms itemDisplayTransforms;
+  private Map<String, ItemDisplayTransforms> itemDisplayTransforms = new HashMap<>();
 
   /**
    * The descriptions of the geometry.
@@ -76,14 +78,14 @@ public class Geometry {
   /**
    * @return Item Display Transforms
    */
-  public ItemDisplayTransforms itemDisplayTransforms() {
+  public Map<String, ItemDisplayTransforms> itemDisplayTransforms() {
     return this.itemDisplayTransforms;
   }
 
   /**
    * @param itemDisplayTransforms Item Display Transforms
    */
-  public void itemDisplayTransforms(ItemDisplayTransforms itemDisplayTransforms) {
+  public void itemDisplayTransforms(Map<String, ItemDisplayTransforms> itemDisplayTransforms) {
     this.itemDisplayTransforms = itemDisplayTransforms;
   }
 }

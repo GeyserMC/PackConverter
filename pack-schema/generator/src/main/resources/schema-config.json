@@ -183,6 +183,34 @@
     },
     "/schema/source/resource/textures/terrain_texture.json": {
       "/definitions/texture/oneOf/1/properties/variations/items/properties/weight/type": "integer"
+    },
+    "/schema/source/resource/models/entity/1.21.0/model_entity.json": {
+      "/definitions/display_transform/$comment": "Upstream has these fields outside of properties, remove the display_transform patches once https://github.com/Blockception/Minecraft-bedrock-json-schemas/pull/674 is merged",
+      "/definitions/display_transform/type": "object",
+      "/definitions/display_transform/properties": {
+        "rotation": {
+          "$ref": "#/definitions/display_transform/rotation"
+        },
+        "scale": {
+          "$ref": "#/definitions/display_transform/scale"
+        },
+        "translation": {
+          "$ref": "#/definitions/display_transform/translation"
+        },
+        "scale_pivot": {
+          "$ref": "#/definitions/display_transform/scale_pivot"
+        },
+        "rotation_pivot": {
+          "$ref": "#/definitions/display_transform/rotation_pivot"
+        }
+      },
+      "/properties/minecraft:geometry/items/properties/item_display_transforms": {
+        "title": "Item Display Transforms",
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/display_transform"
+        }
+      }
     }
   }
 }
